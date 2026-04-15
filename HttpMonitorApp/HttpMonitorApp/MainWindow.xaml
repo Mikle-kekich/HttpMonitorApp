@@ -1,0 +1,64 @@
+﻿<Window x:Class="HttpMonitorApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="HTTP Monitoring System" Height="700" Width="1000">
+    <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" BorderBrush="Gray" BorderThickness="1" Margin="5" Padding="10">
+            <StackPanel>
+                <TextBlock Text="HTTP Сервер" FontSize="18" FontWeight="Bold" Margin="0,0,0,10"/>
+
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                    <TextBlock Text="Порт:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                    <TextBox x:Name="ServerPortTextBox" Width="60" Text="8080"/>
+                    <Button x:Name="StartServerButton" Content="Запустить сервер" Width="120" Margin="10,0,0,0" Click="StartServerButton_Click"/>
+                </StackPanel>
+
+                <TextBlock Text="Статистика (GET/POST, Среднее время):" FontWeight="Bold" Margin="0,10,0,5"/>
+                <TextBlock x:Name="ServerStatsTextBlock" Text="Запросов: 0 | Среднее время: 0 мс" Foreground="Blue"/>
+
+                <TextBlock Text="График нагрузки (Упрощенный вид):" FontWeight="Bold" Margin="0,10,0,5"/>
+                <Canvas x:Name="LoadGraphCanvas" Height="50" Background="LightGray"/>
+
+                <TextBlock Text="Логи запросов:" FontWeight="Bold" Margin="0,10,0,5"/>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                    <TextBlock Text="Фильтр:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                    <ComboBox x:Name="LogFilterComboBox" Width="80" SelectionChanged="LogFilterComboBox_SelectionChanged">
+                        <ComboBoxItem Content="ВСЕ" IsSelected="True"/>
+                        <ComboBoxItem Content="GET"/>
+                        <ComboBoxItem Content="POST"/>
+                    </ComboBox>
+                </StackPanel>
+                <TextBox x:Name="ServerLogsTextBox" Height="300" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" IsReadOnly="True"/>
+            </StackPanel>
+        </Border>
+
+        <Border Grid.Column="1" BorderBrush="Gray" BorderThickness="1" Margin="5" Padding="10">
+            <StackPanel>
+                <TextBlock Text="HTTP Клиент" FontSize="18" FontWeight="Bold" Margin="0,0,0,10"/>
+
+                <TextBlock Text="URL:" FontWeight="Bold"/>
+                <TextBox x:Name="ClientUrlTextBox" Text="http://localhost:8080/" Margin="0,0,0,10"/>
+
+                <TextBlock Text="Метод:" FontWeight="Bold"/>
+                <ComboBox x:Name="ClientMethodComboBox" Margin="0,0,0,10">
+                    <ComboBoxItem Content="GET" IsSelected="True"/>
+                    <ComboBoxItem Content="POST"/>
+                </ComboBox>
+
+                <TextBlock Text="Тело запроса (JSON):" FontWeight="Bold"/>
+                <TextBox x:Name="ClientBodyTextBox" Height="100" TextWrapping="Wrap" AcceptsReturn="True" Margin="0,0,0,10" 
+                         Text="{}{&quot;message&quot;: &quot;привет сервер&quot;}"/>
+
+                <Button x:Name="SendRequestButton" Content="Отправить запрос" Height="30" Click="SendRequestButton_Click" Margin="0,0,0,10"/>
+
+                <TextBlock Text="Ответ сервера:" FontWeight="Bold"/>
+                <TextBox x:Name="ClientResponseTextBox" Height="250" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" IsReadOnly="True"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
